@@ -30,6 +30,13 @@ def main() -> int:
     # Write exactly the line, no trailing newline.
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    # Read back and verify: the file must hold exactly the line, nothing more.
+    # Guards against a partial or truncated write being judged instead.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != LINE:
+        print("entry.txt does not match the line after writing", file=sys.stderr)
+        return 1
     return 0
 
 
